@@ -1,0 +1,125 @@
+.portal-widget-container {
+  font-family: var(--jp-ui-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  color: var(--jp-ui-font-color1, #2b2b2b);
+  background: var(--jp-layout-color1, #ffffff);
+  border: 1px solid var(--jp-border-color1, #e0e0e0);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 12px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+}
+
+.portal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--jp-border-color2, #f0f0f0);
+}
+
+.portal-slider-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 240px;
+}
+
+.portal-slider-group label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--jp-ui-font-color0, #111827);
+  min-width: 140px;
+}
+
+.portal-slider {
+  flex-grow: 1;
+  cursor: pointer;
+  accent-color: #0284c7;
+}
+
+.portal-stats-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+}
+
+.portal-stat-badge {
+  background: var(--jp-layout-color2, #f3f4f6);
+  border: 1px solid var(--jp-border-color2, #e5e7eb);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: monospace;
+}
+
+.portal-stat-badge strong {
+  color: #0369a1;
+}
+
+.portal-status-badge {
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.portal-status-badge.excluded {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+
+.portal-status-badge.allowed {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.portal-panels-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: 100%;
+}
+
+.portal-panel {
+  flex: 1 1 320px;
+  background: var(--jp-layout-color0, #ffffff);
+  border: 1px solid var(--jp-border-color2, #e5e7eb);
+  border-radius: 6px;
+  padding: 10px;
+  position: relative;
+}
+
+.portal-panel-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 6px;
+  color: var(--jp-ui-font-color0, #1f2937);
+}
+
+.portal-svg {
+  width: 100%;
+  height: 280px;
+  display: block;
+}
+
+.portal-svg .grid line {
+  stroke: var(--jp-border-color2, #e5e7eb);
+  stroke-opacity: 0.6;
+}
+
+.portal-svg .domain {
+  stroke: var(--jp-ui-font-color2, #9ca3af);
+}
+
+.portal-svg .tick text {
+  fill: var(--jp-ui-font-color2, #6b7280);
+  font-size: 9px;
+}

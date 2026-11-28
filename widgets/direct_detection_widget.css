@@ -1,0 +1,107 @@
+.direct-det-widget-container {
+  font-family: var(--jp-ui-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  color: var(--jp-ui-font-color1, #2b2b2b);
+  background: var(--jp-layout-color1, #ffffff);
+  border: 1px solid var(--jp-border-color1, #e0e0e0);
+  border-radius: 8px;
+  padding: 16px;
+  margin: 12px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+}
+
+.direct-det-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--jp-border-color2, #f0f0f0);
+}
+
+.direct-det-slider-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 240px;
+}
+
+.direct-det-slider-group label {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--jp-ui-font-color0, #111827);
+  min-width: 140px;
+}
+
+.direct-det-slider {
+  flex-grow: 1;
+  cursor: pointer;
+  accent-color: #2563eb;
+}
+
+.direct-det-stats-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+}
+
+.direct-det-stat-badge {
+  background: var(--jp-layout-color2, #f3f4f6);
+  border: 1px solid var(--jp-border-color2, #e5e7eb);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: monospace;
+}
+
+.direct-det-stat-badge strong {
+  color: #1d4ed8;
+}
+
+.direct-det-status-badge {
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.direct-det-status-badge.excluded {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+
+.direct-det-status-badge.discovery {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.direct-det-status-badge.fog {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.direct-det-svg {
+  width: 100%;
+  height: 340px;
+  display: block;
+}
+
+.direct-det-svg .grid line {
+  stroke: var(--jp-border-color2, #e5e7eb);
+  stroke-opacity: 0.6;
+}
+
+.direct-det-svg .domain {
+  stroke: var(--jp-ui-font-color2, #9ca3af);
+}
+
+.direct-det-svg .tick text {
+  fill: var(--jp-ui-font-color2, #6b7280);
+  font-size: 10px;
+}
