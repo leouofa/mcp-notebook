@@ -6,8 +6,10 @@
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.12%20%7C%203.15-3776AB?logo=python&logoColor=white)](https://python.org)
 [![JupyterLab](https://img.shields.io/badge/JupyterLab-4.0%20RTC%20%2B%20Y--Doc-F37626?logo=jupyter&logoColor=white)](https://jupyter.org)
 [![Protocol](https://img.shields.io/badge/Model%20Context%20Protocol-MCP%20Enabled-10A37F?logo=anthropic&logoColor=white)](https://modelcontextprotocol.io)
-[![Frontend](https://img.shields.io/badge/Frontend-Anywidget%20%2B%20D3.js%20v7-F9A03C?logo=d3.js&logoColor=white)](https://anywidget.dev)
-[![Compute](https://img.shields.io/badge/Compute-SymPy%20%2B%20NumPy-4B8BBE)](https://sympy.org)
+[![Anywidget](https://img.shields.io/badge/Frontend-Anywidget-6366F1?logo=jupyter&logoColor=white)](https://anywidget.dev)
+[![D3.js](https://img.shields.io/badge/Visualization-D3.js%20v7-F9A03C?logo=d3.js&logoColor=white)](https://d3js.org)
+[![SymPy](https://img.shields.io/badge/Symbolic-SymPy-3B5526?logo=sympy&logoColor=white)](https://sympy.org)
+[![NumPy](https://img.shields.io/badge/Numeric-NumPy-013243?logo=numpy&logoColor=white)](https://numpy.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 <p align="center">
