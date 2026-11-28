@@ -22,7 +22,7 @@ flowchart LR
     end
 
     subgraph NotebookLab["Interactive STEM Notebook Lab"]
-        LLM <-->|jupyter-mcp-server<br/>(Live RTC Cell Execution & Inspection)| JL["JupyterLab + Y-Doc RTC"]
+        LLM <-->|"jupyter-mcp-server<br/>(Live RTC Cell Execution & Inspection)"| JL["JupyterLab + Y-Doc RTC"]
         JL --> W["60 FPS Anywidget + D3.js<br/>(Interactive STEM Explorers)"]
     end
 ```
