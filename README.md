@@ -1,7 +1,7 @@
 <div align="center">
 
 # ⚛️ Autonomous Interactive STEM Laboratory
-### *Next-Generation Computational Notebooks Driven by LLM Co-Pilots, Model Context Protocol (MCP), and 60 FPS D3.js Visualizations*
+### Next-Generation Computational Notebooks Driven by LLM Co-Pilots, Model Context Protocol (MCP), and 60 FPS D3.js Visualizations
 
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.12%20%7C%203.15-3776AB?logo=python&logoColor=white)](https://python.org)
 [![JupyterLab](https://img.shields.io/badge/JupyterLab-4.0%20RTC%20%2B%20Y--Doc-F37626?logo=jupyter&logoColor=white)](https://jupyter.org)
