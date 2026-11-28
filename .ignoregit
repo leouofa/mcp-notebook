@@ -1,0 +1,14 @@
+# Environments
+venv/
+
+# Jupyter runtime & storage
+.ipynb_checkpoints/
+.jupyter/
+.jupyter_ystore.db
+
+# MCP & Agent configurations (local paths and tokens)
+.agents/
+.mcp.json
+opencode.json
+opencode.jsonc
+.opencode/
