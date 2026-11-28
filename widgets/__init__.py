@@ -197,3 +197,86 @@ class MultiOrderAnalyzerWidget(InteractiveAnyWidget):
             self.error_msg = ""
         except Exception as e:
             self.error_msg = f"Calculation error: {str(e)}"
+
+
+class GalaxyRotationWidget(InteractiveAnyWidget):
+    """
+    Interactive Galaxy Rotation Curve & Dark Matter Halo Anywidget.
+    """
+    _esm = WIDGETS_DIR / "galaxy_rotation_widget.js"
+    _css = WIDGETS_DIR / "galaxy_rotation_widget.css"
+
+    m_stars = traitlets.Float(50.0).tag(sync=True)
+    m_dm = traitlets.Float(300.0).tag(sync=True)
+
+
+class FreezeOutWidget(InteractiveAnyWidget):
+    """
+    Interactive Thermal Relic Freeze-Out & Popcorn WIMP Miracle Anywidget.
+    """
+    _esm = WIDGETS_DIR / "freezeout_widget.js"
+    _css = WIDGETS_DIR / "freezeout_widget.css"
+
+    log_stickiness = traitlets.Float(-25.7).tag(sync=True)
+    mass_gev = traitlets.Float(100.0).tag(sync=True)
+
+
+class DirectDetectionWidget(InteractiveAnyWidget):
+    """
+    Interactive Underground Direct Detection Parameter Space & Neutrino Fog Anywidget.
+    """
+    _esm = WIDGETS_DIR / "direct_detection_widget.js"
+    _css = WIDGETS_DIR / "direct_detection_widget.css"
+
+    m_dm = traitlets.Float(80.0).tag(sync=True)
+    log_eps = traitlets.Float(-45.0).tag(sync=True)
+
+
+class CoAnnihilationWidget(InteractiveAnyWidget):
+    """
+    Interactive SUSY Dark Matter Relic Freeze-Out & Co-Annihilation Solver Anywidget.
+    """
+    _esm = WIDGETS_DIR / "coannihilation_widget.js"
+    _css = WIDGETS_DIR / "coannihilation_widget.css"
+
+    m_chi = traitlets.Float(150.0).tag(sync=True)
+    delta_m = traitlets.Float(0.08).tag(sync=True)
+    eff_coupling = traitlets.Float(4.0).tag(sync=True)
+
+
+class PortalExclusionWidget(InteractiveAnyWidget):
+    """
+    Interactive Vector Mediator Portal Direct Detection & Collider Exclusion Anywidget.
+    """
+    _esm = WIDGETS_DIR / "portal_exclusion_widget.js"
+    _css = WIDGETS_DIR / "portal_exclusion_widget.css"
+
+    log_ma = traitlets.Float(0.0).tag(sync=True)
+    log_eps = traitlets.Float(-5.0).tag(sync=True)
+
+
+class DisplacedVertexWidget(InteractiveAnyWidget):
+    """
+    Interactive Displaced Vertex Collider Detector Simulator Anywidget.
+    """
+    _esm = WIDGETS_DIR / "displaced_vertex_widget.js"
+    _css = WIDGETS_DIR / "displaced_vertex_widget.css"
+
+    m_a = traitlets.Float(0.8).tag(sync=True)
+    log_eps = traitlets.Float(-4.5).tag(sync=True)
+    gamma_boost = traitlets.Float(15.0).tag(sync=True)
+
+
+__all__ = [
+    "InteractiveAnyWidget",
+    "TangentExplorerWidget",
+    "ConcavityExplorerWidget",
+    "MultiOrderAnalyzerWidget",
+    "GalaxyRotationWidget",
+    "FreezeOutWidget",
+    "DirectDetectionWidget",
+    "CoAnnihilationWidget",
+    "PortalExclusionWidget",
+    "DisplacedVertexWidget",
+]
+

@@ -74,8 +74,8 @@ Our `InteractiveAnyWidget` base class in [`widgets/__init__.py`](file:///Users/l
 | Notebook | Topic | Interactivity Status | Key Features |
 | :--- | :--- | :--- | :--- |
 | [`calculus_derivatives_orders_1_to_3.ipynb`](file:///Users/leonid/src/mcp-notebook/calculus_derivatives_orders_1_to_3.ipynb) | Calculus & Kinematics (Orders 1–3) | **Fully Upgraded (Anywidget + D3)** | • Tangent & Velocity Scrubber<br>• Concavity & Inflection Explorer<br>• Synchronized 4-Order Crosshair Analyzer |
-| [`dark_matter_and_secret_portals_explained.ipynb`](file:///Users/leonid/src/mcp-notebook/dark_matter_and_secret_portals_explained.ipynb) | Dark Matter & Secret Portals | *Scheduled for Anywidget Upgrade* | • Galaxy Rotation Curves<br>• Relic Abundance Freeze-Out<br>• Direct Detection Billiard Simulator |
-| [`susy_dark_matter_portals_report3.ipynb`](file:///Users/leonid/src/mcp-notebook/susy_dark_matter_portals_report3.ipynb) | Supersymmetric Dark Sectors | *Scheduled for Anywidget Upgrade* | • Co-Annihilation Thermal Relic Solver<br>• WIMP Direct Detection & Neutrino Floor<br>• Displaced Vertex Decay Simulator |
+| [`dark_matter_and_secret_portals_explained.ipynb`](file:///Users/leonid/src/mcp-notebook/dark_matter_and_secret_portals_explained.ipynb) | Dark Matter & Secret Portals | **Fully Upgraded (Anywidget + D3)** | • Galaxy Rotation Curves & Halo Masses<br>• Popcorn Relic Freeze-Out & WIMP Miracle<br>• Underground Direct Detection Billiard Simulator |
+| [`susy_dark_matter_portals_report3.ipynb`](file:///Users/leonid/src/mcp-notebook/susy_dark_matter_portals_report3.ipynb) | Supersymmetric Dark Sectors | **Fully Upgraded (Anywidget + D3)** | • Co-Annihilation Thermal Relic Solver<br>• Vector Portal Direct Detection & Collider Limits<br>• Displaced Vertex Radial Detector Simulator |
 
 ---
 
@@ -85,13 +85,25 @@ All interactive widget definitions are organized as a clean Python package with 
 
 ```
 widgets/
-├── __init__.py               # InteractiveAnyWidget base class & exported widget definitions
-├── tangent_widget.js         # D3 renderer for 1st-order tangent line & slope tracking
-├── tangent_widget.css        # Styles for tangent slider, stat badges, and SVG charts
-├── concavity_widget.js       # D3 renderer for concavity shading & inflection tangents
-├── concavity_widget.css      # Styles for concavity indicators and zero-crossing plot
-├── analyzer_widget.js        # D3 renderer for 4-panel synchronized multi-order analyzer
-└── analyzer_widget.css       # Styles for formula input, preset pills, and stack layout
+├── __init__.py                  # InteractiveAnyWidget base class & 9 exported widget definitions
+├── tangent_widget.js            # D3 renderer for 1st-order tangent line & slope tracking
+├── tangent_widget.css           # Styles for tangent slider, stat badges, and SVG charts
+├── concavity_widget.js          # D3 renderer for concavity shading & inflection tangents
+├── concavity_widget.css         # Styles for concavity indicators and zero-crossing plot
+├── analyzer_widget.js           # D3 renderer for 4-panel synchronized multi-order analyzer
+├── analyzer_widget.css          # Styles for formula input, preset pills, and stack layout
+├── galaxy_rotation_widget.js    # D3 renderer for galaxy rotation curves & halo mass sliders
+├── galaxy_rotation_widget.css   # Styles for galaxy rotation indicators and SVG plot
+├── freezeout_widget.js          # D3 renderer for relic abundance freeze-out & Planck bounds
+├── freezeout_widget.css         # Styles for freeze-out logarithmic chart & status badges
+├── direct_detection_widget.js   # D3 renderer for 2D direct detection reach & neutrino fog
+├── direct_detection_widget.css  # Styles for direct detection parameter plane
+├── coannihilation_widget.js     # D3 renderer for SUSY co-annihilation Boltzmann solver
+├── coannihilation_widget.css    # Styles for co-annihilation curves & relic readout
+├── portal_exclusion_widget.js   # D3 renderer for vector mediator exclusion & neutrino floor
+├── portal_exclusion_widget.css  # Styles for dual-panel portal parameter crosshairs
+├── displaced_vertex_widget.js   # D3 renderer for LHC radial detector & decay length
+└── displaced_vertex_widget.css  # Styles for concentric detector layout & acceptance badges
 ```
 
 ### Using Widgets in a Notebook
@@ -101,19 +113,13 @@ from widgets import (
     TangentExplorerWidget,
     ConcavityExplorerWidget,
     MultiOrderAnalyzerWidget,
+    GalaxyRotationWidget,
+    FreezeOutWidget,
+    DirectDetectionWidget,
+    CoAnnihilationWidget,
+    PortalExclusionWidget,
+    DisplacedVertexWidget,
 )
-
-# Instantiate and render anywhere in the notebook:
-widget = TangentExplorerWidget(
-    x_vals=x_vals.tolist(),
-    y_vals=y_vals.tolist(),
-    f_prime_vals=f_prime_vals.tolist(),
-    crit_pts=[-1.0, 3.0],
-    x0=0.0,
-    formula_f="x^3 - 3x^2 - 9x + 5",
-    formula_f_prime="3x^2 - 6x - 9"
-)
-display(widget)
 ```
 
 ---
@@ -123,5 +129,4 @@ display(widget)
 For autonomous agents upgrading notebooks or authoring new interactive simulations, consult **[`AGENTS.md`](file:///Users/leonid/src/mcp-notebook/AGENTS.md)**. It contains:
 - Complete widget authoring contracts (Python + JavaScript + CSS)
 - Troubleshooting rules for JupyterLab RTC environments
-- Step-by-step conversion blueprints for the physics simulations in `dark_matter_and_secret_portals_explained.ipynb` and `susy_dark_matter_portals_report3.ipynb`
 - Verification commands and testing protocols

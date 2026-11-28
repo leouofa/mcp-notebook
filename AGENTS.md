@@ -181,92 +181,7 @@ Create `widgets/my_simulation_widget.css`:
 
 ---
 
-## 3. Migration Blueprints for Future Notebook Upgrades
-
-The following sections define the explicit engineering blueprints for upgrading the 6 existing static simulations across the other two notebooks.
-
----
-
-### 3.1 Notebook 1: `dark_matter_and_secret_portals_explained.ipynb`
-
-#### Simulation 1: The Galaxy Merry-Go-Round (Rotation Curves)
-- **Target Cell**: Cell 3
-- **Current Parameters**:
-  - `m_stars`: Visible stellar disk mass ($[10, 100]\times 10^{10} M_\odot$, default $50$)
-  - `m_dm`: Dark matter halo mass ($[50, 600]\times 10^{10} M_\odot$, default $300$)
-- **Physics Equations**:
-  - Disk velocity: $v_{stars}(r) = \sqrt{\frac{G \cdot M_{stars} \cdot r^2}{(r^2 + b^2)^{1.5}}}$
-  - Halo velocity: $v_{halo}(r) = \sqrt{\frac{G \cdot M_{dm} \cdot r^2}{r^2 + r_c^2}}$
-  - Total observed: $v_{total}(r) = \sqrt{v_{stars}^2 + v_{halo}^2}$
-  - Keplerian expectation: $v_{kep}(r) \propto 1/\sqrt{r}$
-- **Widget Design (`GalaxyRotationWidget`)**:
-  - Twin sliders for $M_{stars}$ and $M_{dm}$.
-  - D3 SVG curve showing components: Keplerian falloff (dotted gray), visible stars (orange), dark matter halo (dashed cyan), and total flat curve (solid purple/blue).
-  - Keplerian Discrepancy indicator highlighting the flat outer velocity plateau.
-
-#### Simulation 2: Popcorn Freeze-Out & Relic Abundance
-- **Target Cell**: Cell 5
-- **Current Parameters**:
-  - `log_stickiness`: $\log_{10}\langle\sigma v\rangle$ ($[-27, -24]$, default $-25.7$)
-  - `mass_gev`: Dark matter particle mass ($[10, 500]$ GeV, default $100$)
-- **Physics Equations**:
-  - Relic density: $\Omega_\chi h^2 \approx \frac{3 \times 10^{-27}\text{ cm}^3\text{/s}}{\langle\sigma v\rangle}$
-  - Target Planck observed benchmark: $\Omega_{cdm} h^2 \approx 0.120 \pm 0.001$
-- **Widget Design (`FreezeOutWidget`)**:
-  - Sliders for $\log_{10}\langle\sigma v\rangle$ and $m_\chi$.
-  - D3 logarithmic plot showing the equilibrium trajectory dropping off and freezing out at $x = m/T \approx 20$.
-  - Target Planck band ($\Omega h^2 \approx 0.12$) with live match feedback: "WIMP Miracle Achieved!", "Overclosing the Universe", or "Universe Underpopulated".
-
-#### Simulation 3: Underground Billiard Table (Direct Detection)
-- **Target Cell**: Cell 7
-- **Current Parameters**:
-  - `m_dm`: WIMP mass in GeV ($[5, 500]$, default $80$)
-  - `log_eps`: Kinetic mixing / cross section scale ($\log_{10}\sigma_{SI}$) ($[-48, -42]$, default $-45$)
-- **Widget Design (`DirectDetectionWidget`)**:
-  - 2D exclusion parameter space $(\log_{10} m_\chi \text{ vs } \log_{10}\sigma_{SI})$.
-  - Exclusion curves for LZ, XENONnT, and SuperCDMS.
-  - The Neutrino Fog / Floor limit boundary.
-  - Draggable target point $(m_\chi, \sigma_{SI})$ displaying immediate status: "Excluded by LZ", "Viable Discovery Zone", or "Submerged in Neutrino Fog".
-
----
-
-### 3.2 Notebook 2: `susy_dark_matter_portals_report3.ipynb`
-
-#### Simulation 1: Thermal Relic Freeze-Out & Co-Annihilation Solver
-- **Target Cell**: Cell 3
-- **Parameters**:
-  - `m_chi`: LSP neutralino mass ($[50, 1000]$ GeV)
-  - `delta_m`: Mass splitting with NLSP stau/stop ($\Delta m / m_\chi \in [0.01, 0.30]$)
-  - `eff_coupling`: Annihilation strength enhancement factor ($[0.1, 10.0]$)
-- **Widget Design (`CoAnnihilationWidget`)**:
-  - Boltzmann evolution curve: $Y(x)$ vs $x = m/T$.
-  - Visualizing the co-annihilation exponential suppression factor $(1 + \Delta)^{1.5} e^{-\Delta x}$.
-  - Real-time numerical display of the computed relic abundance $\Omega h^2$.
-
-#### Simulation 2: Direct Detection Parameter Space & Neutrino Floor
-- **Target Cell**: Cell 5
-- **Parameters**:
-  - Dark photon / Vector mediator mass $m_{A'}$ ($[0.01, 10]$ GeV)
-  - Kinetic mixing parameter $\epsilon$ ($[10^{-10}, 10^{-2}]$)
-- **Widget Design (`PortalExclusionWidget`)**:
-  - Synchronized dual-panel: Mediator cross section $\sigma_{SI}(m_\chi)$ on left, $(m_{A'}, \epsilon)$ portal parameter space on right.
-  - Interactive crosshairs connecting mediator coupling directly to the direct detection reach.
-
-#### Simulation 3: Displaced Vertex Decay Simulator & Hyperon Calibration
-- **Target Cell**: Cell 7
-- **Parameters**:
-  - Dark photon mass $m_{A'}$ ($[0.2, 5.0]$ GeV)
-  - Kinetic mixing $\log_{10}\epsilon$ ($[-7, -3]$)
-- **Physics Equations**:
-  - Proper lifetime: $c\tau \approx \frac{3}{4 \alpha \epsilon^2 m_{A'}}$
-  - Decay length in detector: $d = c\tau \beta \gamma$
-- **Widget Design (`DisplacedVertexWidget`)**:
-  - Radial concentric rings representing LHC / detector sub-detectors: Beam pipe ($r < 3$ cm), Pixel tracker ($3\text{--}30$ cm), Outer tracker ($30\text{--}110$ cm), and Calorimeter ($>110$ cm).
-  - Simulated displaced vertex tracks illustrating where long-lived particles decay inside the detector geometry.
-
----
-
-## 4. Verification & QA Checklist for Agents
+## 3. Verification & QA Checklist for Agents
 
 When making changes or adding new Anywidgets:
 
@@ -291,3 +206,4 @@ When making changes or adding new Anywidgets:
 
 4. **Verify No Trailing Garbage**:
    Ensure markdown cells do not have unexpected `execution_count` or `outputs` properties.
+
