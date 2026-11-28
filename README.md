@@ -1,92 +1,241 @@
-# Interactive STEM Learning & Notebook Laboratory
-*Making complex STEM concepts intuitive through real-time interactivity, AI co-pilots, and dynamic simulation.*
+<div align="center">
 
-This repository is built specifically to **make learning STEM easier and more intuitive** by turning static derivations and equations into responsive, interactive visual laboratories. As part of **[Project Cinderblock](https://github.com/project-cinderblock)**, this environment is architected from the ground up for seamless **LLM integration via a "batteries-included" Model Context Protocol (MCP) server**. 
+# ⚛️ Autonomous Interactive STEM Laboratory
+### *Next-Generation Computational Notebooks Driven by LLM Co-Pilots, Model Context Protocol (MCP), and 60 FPS D3.js Visualizations*
 
-By pairing symbolic mathematics (**SymPy**), scientific numerical computing (**NumPy**), and instant 60 FPS in-notebook interactive widgets (**Anywidget** + **D3.js**) with real-time JupyterLab synchronization, AI agents can co-pilot learning alongside students and researchers—generating, modifying, and stepping through rich computational experiments on the fly.
+[![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.12%20%7C%203.15-3776AB?logo=python&logoColor=white)](https://python.org)
+[![JupyterLab](https://img.shields.io/badge/JupyterLab-4.0%20RTC%20%2B%20Y--Doc-F37626?logo=jupyter&logoColor=white)](https://jupyter.org)
+[![Protocol](https://img.shields.io/badge/Model%20Context%20Protocol-MCP%20Enabled-10A37F?logo=anthropic&logoColor=white)](https://modelcontextprotocol.io)
+[![Frontend](https://img.shields.io/badge/Frontend-Anywidget%20%2B%20D3.js%20v7-F9A03C?logo=d3.js&logoColor=white)](https://anywidget.dev)
+[![Compute](https://img.shields.io/badge/Compute-SymPy%20%2B%20NumPy-4B8BBE)](https://sympy.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+<p align="center">
+  <b>Bridging exact analytical mathematics, real-time reactive simulations, and autonomous AI research agents into a seamless educational and research environment.</b>
+</p>
+
+[**Interactive Notebooks**](#-featured-interactive-notebooks) • [**Architecture & Innovations**](#-core-engineering-innovations) • [**Widget Suite**](#-interactive-widget-suite) • [**Quickstart**](#-quickstart--local-setup) • [**MCP Configuration**](#-llm-agent--mcp-configuration) • [**Technical Skills**](#-technical-competencies-demonstrated)
+
+</div>
 
 ---
 
-## 🧱 Project Cinderblock & The LLM/MCP Learning Pipeline
+## 💡 Executive Summary
 
-In traditional STEM education, complex mathematics and theoretical physics are locked behind dense notation and static textbook diagrams. **Project Cinderblock** unlocks these topics by using autonomous research agents and interactive computational environments to adapt content directly to learner needs.
+Traditional scientific computing and STEM education suffer from a fundamental disconnect: mathematical concepts are locked behind dense analytical proofs, static textbook diagrams, and slow, non-reactive plotting libraries. 
+
+This repository introduces an **autonomous, agent-driven interactive computational laboratory**. Built as an integral component of **[Project Cinderblock](https://github.com/project-cinderblock)**, it unifies:
+1. **Autonomous AI Co-Pilots via Model Context Protocol (MCP)**: LLMs (Claude Code, OpenCode, Cursor, Antigravity) bi-directionally read, execute, inspect, and manipulate notebook state in real time via `jupyter-mcp-server`.
+2. **High-Performance 60 FPS Visualizations**: Exact symbolic solutions computed in Python (**SymPy** / **NumPy**) are synchronized with interactive client-side vector graphics (**D3.js v7** + **Anywidget**).
+3. **Resilient Real-Time Collaborative Architecture**: An innovative dual-mode mimebundle engine (`InteractiveAnyWidget`) engineered to overcome JupyterLab's collaborative Y-Doc communication disconnect, enabling zero-comm standalone rendering with full reactive capabilities.
+4. **Broad Pedagogical Spectrum**: Spans from foundational calculus and kinematics ($f, f', f'', f'''$) up to graduate-level supersymmetric particle physics and cosmological dark matter Boltzmann solvers.
+
+---
+
+## 🏗️ System Architecture & End-to-End Pipeline
+
+The laboratory operates across a multi-tier pipeline connecting automated physics research, protocol-driven LLM orchestration, and collaborative notebook rendering:
 
 ```mermaid
-flowchart LR
-    subgraph Upstream["Project Cinderblock Research Engine"]
-        P["physicist<br/>(Theoretical Physics Engine)"] -->|Generates Deep Technical Report| PM["physicist-mcp<br/>(MCP Delivery Server)"]
+flowchart TB
+    subgraph ResearchEngine["1. Theoretical Research Engine (Project Cinderblock)"]
+        direction LR
+        P["Theoretical Physics Engine<br/><code>project-cinderblock/physicist</code>"] -->|Generates Exact Theoretical Reports| PM["Physics MCP Server<br/><code>physicist-mcp</code>"]
     end
 
-    subgraph Agent["LLM Agent Co-Pilot"]
-        PM -->|MCP Tool Calls| LLM["LLM Agent<br/>(Claude / OpenCode / Antigravity / Cursor)"]
+    subgraph AgentCoPilot["2. Autonomous LLM Co-Pilot"]
+        direction LR
+        PM -->|Domain Context via MCP| LLM["Autonomous AI Agent<br/>(Claude Code / Cursor / OpenCode / Antigravity)"]
+        LLM <-->|Bidirectional Tool Protocol| MCP["Jupyter MCP Server<br/><code>jupyter-mcp-server</code>"]
     end
 
-    subgraph NotebookLab["Interactive STEM Notebook Lab"]
-        LLM <-->|"jupyter-mcp-server<br/>(Live RTC Cell Execution & Inspection)"| JL["JupyterLab + Y-Doc RTC"]
-        JL --> W["60 FPS Anywidget + D3.js<br/>(Interactive STEM Explorers)"]
+    subgraph NotebookRuntime["3. Collaborative Notebook Laboratory Runtime"]
+        direction LR
+        MCP <-->|REST API + Y-Doc DB| JLab["JupyterLab RTC Engine<br/><code>@datalayer/jupyter-server-nbmodel</code>"]
+        JLab --> PyKernel["Python Kernel<br/>(SymPy Exact Math + NumPy ODEs)"]
+        PyKernel --> BaseClass["Dual-Mode Mimebundle Engine<br/><code>InteractiveAnyWidget</code>"]
     end
+
+    subgraph ClientUI["4. Reactive Client-Side Frontend (60 FPS)"]
+        direction LR
+        BaseClass -->|Base64 ESM Dynamic Mount| D3["D3.js v7 Engine<br/>(ESM via CDN)"]
+        D3 --> Controls["Live Controls<br/>(Sliders, Scrubbers, Badges)"]
+        D3 --> Visuals["Vector Graphics<br/>(Crosshairs, Tangents, Concentric Detectors)"]
+    end
+
+    ResearchEngine --> AgentCoPilot
+    AgentCoPilot --> NotebookRuntime
+    NotebookRuntime --> ClientUI
 ```
 
-### How the Pipeline Works:
-1. **Automated Knowledge Synthesis**: Research agents like [**`project-cinderblock/physicist`**](https://github.com/project-cinderblock/physicist) solve foundational field equations, compute cosmological relic abundances, and synthesize cutting-edge literature into comprehensive theoretical reports.
-2. **Standardized Agent Delivery via MCP**: The [**`project-cinderblock/physicist-mcp`**](https://github.com/project-cinderblock/physicist-mcp) server delivers these reports directly into an LLM's context window.
-3. **Interactive Translation & Co-Piloting**: The LLM connects to this notebook repository via **`jupyter-mcp-server`** (a Model Context Protocol server for JupyterLab). The model can read the student's notebook, inspect execution outputs, run symbolic derivations, and instantiate interactive 60 FPS D3 widgets tailored to the student's background—bridging the gap between conceptual intuition and graduate-level physics.
+### The Autonomous Co-Piloting Workflow
+1. **Automated Knowledge Synthesis**: Research agents like [`project-cinderblock/physicist`](https://github.com/project-cinderblock/physicist) solve complex field equations, calculate dark matter relic abundances, and assemble peer-reviewed literature into structured reports.
+2. **Context Window Delivery via MCP**: The [`project-cinderblock/physicist-mcp`](https://github.com/project-cinderblock/physicist-mcp) server ingests theoretical findings directly into the AI agent's active context.
+3. **Interactive Translation & Notebook Steering**: The agent connects to this repository via `jupyter-mcp-server`. It evaluates student notebook cells, executes symbolic derivations, adapts mathematical depth to the user's level, and injects custom 60 FPS D3 widgets dynamically.
 
 ---
 
-## 🚀 Quickstart & "Batteries-Included" MCP Setup
+## ⚡ Core Engineering Innovations
+
+### 1. Solving the JupyterLab RTC / Y-Doc Comm Disconnect
+In modern collaborative JupyterLab deployments (`@datalayer/jupyter-server-nbmodel` and `@jupyter/collaboration-extension`), cell execution is processed server-side via REST, persisting state to a collaborative Y-Doc database (`.jupyter_ystore.db`).
+
+* **The Problem**: Standard client-side WebSocket `comm` channels are bypassed. Conventional `ipywidgets` and standard Anywidgets emitting only `application/vnd.jupyter.widget-view+json` fail to resolve their models on the client, degrading into static string representations (`<... object at 0x...>`).
+* **The Solution (`InteractiveAnyWidget`)**: We architected a custom dual-mode mimebundle renderer that outputs:
+  * `application/vnd.jupyter.widget-view+json` for classic notebook / comm-enabled environments.
+  * `text/html` featuring a self-mounting, zero-dependency `<script type="module">` that dynamic-imports companion ESM modules via Base64 (`await import("data:text/javascript;base64,...")`), populating a client-side mock reactive model directly from serialized Python traitlets.
+  * `text/plain` as a terminal-safe fallback.
+
+```python
+# widgets/__init__.py
+class InteractiveAnyWidget(anywidget.AnyWidget):
+    """Dual-mode Anywidget supporting both Jupyter comms and zero-comm HTML/JS rendering."""
+    def _repr_mimebundle_(self, **kwargs):
+        return {
+            "text/plain": repr(self),
+            "text/html": self._repr_html_(),
+            "application/vnd.jupyter.widget-view+json": {
+                "version_major": 2, "version_minor": 1, "model_id": self.model_id
+            },
+        }, {}
+```
+
+### 2. Symbolic Math (SymPy) Bound to Instant Client Rendering (D3.js)
+Heavy mathematical derivations (analytical differentiation, root finding, polynomial factorization) are handled natively in Python using SymPy. The evaluated states (critical points, inflection points, numerical grids) are synchronized via traitlets to D3.js. Frontend interactions (slider scrubbing, crosshair dragging) update at a buttery **60 FPS** without round-trip latency to the Python kernel.
+
+### 3. Model Context Protocol (MCP) as a First-Class Interface
+Rather than treating notebooks as static user files, this repo exposes the entire runtime environment to AI agents via MCP. Agents can inspect execution histories, modify code, run sanity assertions, and visualize data without human intervention.
+
+---
+
+## 📚 Featured Interactive Notebooks
+
+This laboratory provides three fully realized computational notebooks showcasing progressive pedagogical depth:
+
+| Notebook | Domain | Target Audience | Key Capabilities & Highlights |
+| :--- | :--- | :--- | :--- |
+| [**Calculus & Kinematics**](calculus_derivatives_orders_1_to_3.ipynb)<br/>`calculus_derivatives_orders_1_to_3.ipynb` | Differential Calculus & Classical Mechanics | Undergraduate STEM, AP Physics/Calculus | • 1st-order tangent scrubber & instant velocity readout<br/>• 2nd-order concavity shading with inflection zero-crossings<br/>• 4-panel synchronized crosshair ($f, f', f'', f'''$) with live SymPy parsing |
+| [**Dark Matter: Intuitive Explainer**](dark_matter_and_secret_portals_explained.ipynb)<br/>`dark_matter_and_secret_portals_explained.ipynb` | Astrophysics & Dark Sectors | General STEM, Physics Majors | • Galaxy rotation curve with stellar vs. dark halo mass sliders<br/>• "Popcorn" thermal freeze-out & WIMP miracle toy model<br/>• Underground billiard direct detection vs. neutrino fog explorer |
+| [**SUSY Dark Matter Portals**](susy_dark_matter_portals_report3.ipynb)<br/>`susy_dark_matter_portals_report3.ipynb` | Supersymmetry & Cosmology | Graduate Students, Particle Physicists | • Co-annihilation Boltzmann solver for mass splitting $\Delta m$<br/>• Vector mediator ($m_{A'}, \epsilon$) collider vs. direct detection bounds<br/>• Concentric LHC displaced vertex detector simulation with geometric acceptance |
+
+---
+
+### Deep Dive: Accessible Explainer vs. Graduate-Level Research
+
+To validate the adaptive capabilities of AI co-pilots, an advanced theoretical report generated by the [`project-cinderblock/physicist`](https://github.com/project-cinderblock/physicist) agent was adapted into **two parallel learning tracks**:
+
+```
+                              [Physicist Agent Deep Report]
+                                            │
+                    ┌───────────────────────┴───────────────────────┐
+                    ▼                                               ▼
+     [Accessible Explainer Track]                     [Advanced Research Track]
+     dark_matter_and_secret_portals_explained.ipynb   susy_dark_matter_portals_report3.ipynb
+     ─────────────────────────────────────────────   ───────────────────────────────────────
+     • Intuitive analogies (popcorn freeze-out)       • Exact MSSM Lagrangian & Boltzmann ODEs
+     • Visual galactic rotation decomposing halos     • Co-annihilation mass degeneracy (Δm)
+     • Conceptual parameter space exploration        • Full vector portal parameter space exclusions
+     • Macroscopic particle collision analogies      • Multi-layer concentric LHC detector simulation
+```
+
+#### Track Comparison Matrix
+
+| Pedagogical Dimension | Accessible Explainer (`dark_matter...explained.ipynb`) | Advanced Theoretical Report (`susy...report3.ipynb`) |
+| :--- | :--- | :--- |
+| **Mathematical Rigor** | Qualitative scaling laws, asymptotic limits | Exact SymPy differential equations, mixing matrices, cross sections |
+| **Cosmological Freeze-Out** | "Sticky popcorn" expansion analogy; sliders for thermal stickiness and early/late decoupling (`FreezeOutWidget`) | Numerical solver for neutralino-chargino co-annihilation $\Omega_\chi h^2$ with relic density bands (`CoAnnihilationWidget`) |
+| **Experimental Discovery** | Simplified 2D direct detection reach with Xenon/LZ sensitivities (`DirectDetectionWidget`) | Comprehensive mediator parameter space ($m_{A'}$ vs. $\epsilon$) mapped against BaBar, NA64, LHCb, and LZ limits (`PortalExclusionWidget`) |
+| **Collider Signatures** | Conceptual overview of missing transverse energy ($\mathbb{E}_T$) | Multi-tier radial detector tracking displaced dark photon decays $A' \to e^+e^-$ with geometric acceptance calculation (`DisplacedVertexWidget`) |
+
+---
+
+## 🎛️ Interactive Widget Suite
+
+All 9 custom widgets are packaged under `widgets/` with companion D3.js ESM scripts and scoped CSS:
+
+```
+widgets/
+├── __init__.py                  # Package exports & InteractiveAnyWidget dual-mode base
+├── tangent_widget.[js|css]      # Dynamic tangent line, slope monitor, and critical point markers
+├── concavity_widget.[js|css]    # Curvature shading (concave up/down) & second derivative analysis
+├── analyzer_widget.[js|css]     # 4-panel synchronized multi-order (0 to 3) crosshair & parser
+├── galaxy_rotation_widget.[js|css] # Galactic circular velocity curves & dark matter halo decomposition
+├── freezeout_widget.[js|css]    # Cosmological relic abundance freeze-out & Planck satellite bounds
+├── direct_detection_widget.[js|css]# WIMP-nucleon cross-section limits & solar/atmospheric neutrino fog
+├── coannihilation_widget.[js|css] # SUSY neutralino/chargino Boltzmann differential equation solver
+├── portal_exclusion_widget.[js|css]# Kinetic mixing vs. dark photon mass parameter space constraints
+└── displaced_vertex_widget.[js|css]# Radial LHC detector geometry, decay length, and tracking simulator
+```
+
+### Python API Example
+```python
+from IPython.display import display
+from widgets import MultiOrderAnalyzerWidget, GalaxyRotationWidget
+
+# 1. Multi-order calculus analyzer with real-time SymPy parsing
+analyzer = MultiOrderAnalyzerWidget(expr_str="x**4 - 4*x**2 + x", x_range=(-2.5, 2.5))
+display(analyzer)
+
+# 2. Galaxy rotation curve simulator
+galaxy = GalaxyRotationWidget(m_stars=60.0, m_dm=350.0)
+display(galaxy)
+```
+
+---
+
+## 🚀 Quickstart & Local Setup
 
 ### 1. Prerequisites
-- macOS or Linux with **Python 3.10+** (tested on Python 3.12 and 3.15)
-- Modern web browser (Chrome, Safari, Firefox, or Edge)
+- **Python 3.10+** (tested on 3.10, 3.12, and 3.15)
+- Modern web browser (Chrome, Safari, Firefox, Edge)
+- Git
 
-### 2. Virtual Environment Setup
+### 2. Installation
 ```bash
-# Clone the repository
+# Clone repository
 git clone https://github.com/leouofa/mcp-notebook.git
 cd mcp-notebook
 
-# Create and activate a clean virtual environment
+# Create and activate virtual environment
 python3 -m venv venv
 source venv/bin/activate
 
-# Install core JupyterLab, collaboration, and notebook tools
+# Install core JupyterLab, collaboration runtime, and MCP tools
 pip install jupyterlab jupyter-mcp-server jupyter-collaboration jupyter-mcp-tools ipykernel
 
 # Install scientific dependencies and Anywidget
 pip install numpy matplotlib sympy anywidget
 ```
 
-### 3. Launch JupyterLab
+### 3. Launch the Laboratory
 ```bash
 jupyter lab --port 8888 --IdentityProvider.token MY_TOKEN
 ```
-Access the environment at: [http://localhost:8888/lab?token=MY_TOKEN](http://localhost:8888/lab?token=MY_TOKEN)
+Open [http://localhost:8888/lab?token=MY_TOKEN](http://localhost:8888/lab?token=MY_TOKEN) in your browser.
 
 > [!TIP]
-> If prompted about notebook trust, select **File → Trust Notebook** (or run `./venv/bin/jupyter trust <notebook>.ipynb` via CLI) so rich interactive SVG widgets render automatically on first open.
+> **Notebook Trust**: To ensure interactive D3 modules and scripts execute seamlessly on initial load, sign the notebooks:
+> ```bash
+> ./venv/bin/jupyter trust *.ipynb
+> ```
 
 ---
 
-### 4. Configure Your LLM Client (MCP Server Setup)
+## 🤖 LLM Agent & MCP Configuration
 
-To allow your AI coding assistant (Claude Code, Cursor, OpenCode, Antigravity, etc.) to read and drive notebooks in real time, configure the local `jupyter-mcp-server`. 
+Connect your favorite AI coding agent (Claude Code, Cursor, OpenCode, Antigravity) to drive and inspect notebooks in real time.
 
-*(Note: Configuration files such as `.mcp.json` and `opencode.json` are listed in `.gitignore` to prevent committing local file system paths and personal session tokens. Set them up manually using the templates below.)*
+### Option A: Standard MCP Clients (`.mcp.json`)
+*Compatible with Claude Code, Cursor, Antigravity, and Claude Desktop.*
 
-#### A. Standard MCP Clients (`.mcp.json`)
-*Compatible with Claude Code, Cursor, Antigravity, and other MCP-compliant agents.*
-
-Create a `.mcp.json` file in the root of this repository:
-
-```json
+Generate `.mcp.json` automatically in your workspace root:
+```bash
+cat <<EOF > .mcp.json
 {
   "mcpServers": {
     "jupyter": {
-      "command": "/ABSOLUTE/PATH/TO/mcp-notebook/venv/bin/jupyter-mcp-server",
-      "args": [
-        "start"
-      ],
+      "command": "$(pwd)/venv/bin/jupyter-mcp-server",
+      "args": ["start"],
       "env": {
         "JUPYTER_URL": "http://localhost:8888",
         "JUPYTER_TOKEN": "MY_TOKEN",
@@ -95,31 +244,11 @@ Create a `.mcp.json` file in the root of this repository:
     }
   }
 }
+EOF
 ```
 
-> [!TIP]
-> You can quickly generate `.mcp.json` with your active directory path by running:
-> ```bash
-> cat <<EOF > .mcp.json
-> {
->   "mcpServers": {
->     "jupyter": {
->       "command": "$(pwd)/venv/bin/jupyter-mcp-server",
->       "args": ["start"],
->       "env": {
->         "JUPYTER_URL": "http://localhost:8888",
->         "JUPYTER_TOKEN": "MY_TOKEN",
->         "ALLOW_IMG_OUTPUT": "true"
->       }
->     }
->   }
-> }
-> EOF
-> ```
-
-#### B. OpenCode Configuration (`opencode.json`)
-Create `opencode.json` in the root of this repository:
-
+### Option B: OpenCode Configuration (`opencode.json`)
+Create `opencode.json` in your repository root:
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
@@ -142,133 +271,30 @@ Create `opencode.json` in the root of this repository:
 }
 ```
 
-Once connected, your LLM assistant can view notebook state, run code cells, generate derivative plots, and inject interactive widgets directly through MCP tool calls.
+---
+
+## 💼 Technical Competencies Demonstrated
+
+This project showcases expertise across full-stack engineering, agentic AI architecture, and scientific computing:
+
+* **Agentic Systems & Protocol Design**: Deep experience with the **Model Context Protocol (MCP)**, connecting autonomous LLMs directly to stateful runtime environments, automated tool calling, and human-in-the-loop workflows.
+* **Distributed & Real-Time Collaboration**: Navigating complex **JupyterLab RTC / Y-Doc** internals, resolving WebSocket comm limitations through novel mimebundle architectures and Base64 ESM dynamic loading.
+* **Modern Frontend Engineering & Data Visualization**: High-performance **D3.js v7** visualizations, SVG vector manipulation, 60 FPS animation loops, responsive layout engineering, and **Anywidget** integration.
+* **Scientific Computing & Applied Mathematics**: Analytical symbolic algebra with **SymPy**, fast vectorized numerical operations with **NumPy**, non-linear ODE solving, and translation of graduate-level astrophysics/particle theory into computational code.
+* **Developer Experience & Tooling**: Production-ready packaging, clean architecture patterns, automated headless notebook testing via `nbconvert`, and clear architectural documentation.
 
 ---
 
-## 📚 Interactive STEM Notebook Examples
+## 🛠️ Contributor & Agent Guidelines
 
-This repository features three interactive computational notebooks designed to illustrate how dynamic visual exploration accelerates STEM learning:
-
-| Notebook | Focus Area | Pedagogical Level | Key Interactive Features |
-| :--- | :--- | :--- | :--- |
-| [`calculus_derivatives_orders_1_to_3.ipynb`](file:///Users/leonid/src/mcp-notebook/calculus_derivatives_orders_1_to_3.ipynb) | Calculus & Kinematics | Foundational STEM | • Tangent line & velocity scrubber<br>• Concavity shading & inflection detector<br>• 4-panel synchronized multi-order crosshair |
-| [`dark_matter_and_secret_portals_explained.ipynb`](file:///Users/leonid/src/mcp-notebook/dark_matter_and_secret_portals_explained.ipynb) | Dark Matter & Secret Portals | Intuitive / Educational Explainer | • Galaxy rotation curve & halo mass scrubber<br>• Popcorn freeze-out & WIMP miracle toy model<br>• Underground billiard direct detection simulator |
-| [`susy_dark_matter_portals_report3.ipynb`](file:///Users/leonid/src/mcp-notebook/susy_dark_matter_portals_report3.ipynb) | Supersymmetric Dark Sectors | Advanced / Research-Grade | • Co-annihilation Boltzmann numerical solver<br>• Vector mediator collider vs. direct detection bounds<br>• Concentric displaced vertex collider simulator |
+For developers or autonomous agents authoring new interactive simulations, review **[`AGENTS.md`](AGENTS.md)** for:
+- Standard widget authoring contracts (Python + ESM JS + Scoped CSS)
+- Headless execution and verification workflows
+- Strict JupyterLab collaborative runtime guidelines
 
 ---
 
-### Category 1: Foundational STEM — Calculus & Kinematics
+## 📄 License
 
-#### [`calculus_derivatives_orders_1_to_3.ipynb`](file:///Users/leonid/src/mcp-notebook/calculus_derivatives_orders_1_to_3.ipynb)
-Calculus is the mathematical foundation of physics and engineering, but learners often struggle to connect algebraic differentiation with physical motion. This notebook bridges that intuition through three progressive, 60 FPS interactive modules:
-- **Order 1 (Velocity & Tangents)**: Scrub through positions on curves while watching dynamic tangent lines, instantaneous velocity readouts, and critical zero-velocity points update at 60 FPS (`TangentExplorerWidget`).
-- **Order 2 (Acceleration & Concavity)**: Visualizes the second derivative with live concavity region shading (concave up vs. down) and tracks inflection points where curvature vanishes (`ConcavityExplorerWidget`).
-- **Order 3 (Jerk & Higher Orders)**: Synchronized 4-panel analyzer with a unified crosshair linking position $f(x)$, velocity $f'(x)$, acceleration $f''(x)$, and jerk $f'''(x)$ for arbitrary SymPy polynomial expressions (`MultiOrderAnalyzerWidget`).
-
----
-
-### Category 2: Project Cinderblock Physics Pipeline — Dark Matter Portals (Accessible vs. Advanced)
-
-Both dark matter notebooks originated from an in-depth theoretical report produced by the [**`project-cinderblock/physicist`**](https://github.com/project-cinderblock/physicist) physics research agent and delivered via [**`project-cinderblock/physicist-mcp`**](https://github.com/project-cinderblock/physicist-mcp). 
-
-Demonstrating the power of LLM-assisted learning, the original complex theoretical physics output was adapted into **two complementary learning tracks**:
-
-| Feature / Dimension | Accessible Explainer: `dark_matter_and_secret_portals_explained.ipynb` | Advanced Theoretical Report: `susy_dark_matter_portals_report3.ipynb` |
-| :--- | :--- | :--- |
-| **Target Audience** | Undergraduates, science enthusiasts, early STEM students | Graduate students, particle physicists, dark matter researchers |
-| **Pedagogical Strategy** | Everyday analogies (e.g., sticky popcorn popping in an expanding room, billiard balls) | Exact Lagrangian field theory, Boltzmann differential equations, branching ratios |
-| **Mathematical Rigor** | Intuitive algebraic scaling laws and qualitative behavior | Exact SUSY mass splittings $\Delta m = m_{\tilde{\chi}_1^\pm} - m_{\tilde{\chi}_1^0}$, matrix elements, mixing angles |
-| **Module 1: Astrophysical Evidence** | **Galaxy Rotation Curves**: Real-time slider separating visible stellar mass vs. dark matter halo contributions (`GalaxyRotationWidget`). | **Cosmological Relic Density**: Exact numerical solver for co-annihilation channels and Sommerfeld enhancement bounds. |
-| **Module 2: Relic Freeze-Out** | **Popcorn WIMP Miracle**: Interactive slider for dark matter "stickiness" demonstrating early vs. late freeze-out (`FreezeOutWidget`). | **Co-Annihilation Boltzmann Solver**: Live sliders for neutralino mass $m_\chi$ and mass degeneracy $\Delta m$ solving $\Omega_\chi h^2$ (`CoAnnihilationWidget`). |
-| **Module 3: Experimental Detection** | **Underground Direct Detection**: Parameter space explorer mapping recoil sensitivity against the "neutrino fog" (`DirectDetectionWidget`). | **Vector Portal & Collider Exclusions**: Dual-panel parameter space exploring mediator mass $m_{A'}$ vs. kinetic mixing $\epsilon$ (`PortalExclusionWidget`). |
-| **Module 4: Laboratory Collider Signatures** | Conceptual overview of accelerator searches and missing energy signatures. | **Displaced Vertex Simulator**: Concentric multi-layer LHC detector tracking long-lived dark photon decays and geometric acceptance (`DisplacedVertexWidget`). |
-
----
-
-## 🎛️ Interactive Widget Framework Architecture
-
-To provide instantaneous 60 FPS slider scrubbing, dynamic geometric overlays, and crosshair inspections while maintaining portability across all Jupyter environments, the workspace utilizes a **Hybrid SymPy-Traitlets & D3.js Architecture**.
-
-```mermaid
-flowchart TD
-    subgraph Python Kernel Backend
-        A[Symbolic Engine: SymPy] -->|Exact Roots & Derivatives| B[State Store: Traitlets]
-        B -->|Sampled Curves & Metadata| C[InteractiveAnyWidget Subclass]
-    end
-
-    subgraph Dual-Mode Mimebundle Output
-        C --> M1[application/vnd.jupyter.widget-view+json]
-        C --> M2[text/html with Dynamic Base64 ESM Import]
-        C --> M3[text/plain Text Repr Fallback]
-    end
-
-    subgraph Browser Frontend
-        M2 -->|JupyterLab RTC / Standalone| D[D3.js v7 via ESM CDN]
-        D --> E1[Interactive Sliders & Scrubbers]
-        D --> E2[Dynamic Tangents, Fills & Osculating Circles]
-        D --> E3[Synchronized Crosshairs Across Multiple Plots]
-    end
-```
-
-### Why Dual-Mode Mimebundles?
-In collaborative JupyterLab environments with `@datalayer/jupyter-server-nbmodel` (where notebook cell execution occurs server-side via REST endpoints rather than client WebSockets), standard `ipywidgets` WebSocket comms are not dispatched to the frontend client, causing conventional widgets to fall back to plain text.
-
-Our `InteractiveAnyWidget` base class in [`widgets/__init__.py`](file:///Users/leonid/src/mcp-notebook/widgets/__init__.py) solves this by emitting:
-1. `application/vnd.jupyter.widget-view+json` for environments supporting standard Anywidget comms.
-2. `text/html` bundling a dynamic Base64 ESM module import (`await import("data:text/javascript;base64,...")`) that loads the identical companion D3 script and mounts the widget seamlessly without requiring WebSocket comms.
-3. `text/plain` as a terminal fallback.
-
----
-
-## 🧩 The `widgets/` Package Layout
-
-All interactive widget definitions are organized as a clean Python package with companion JavaScript and CSS assets:
-
-```
-widgets/
-├── __init__.py                  # InteractiveAnyWidget base class & 9 exported widget definitions
-├── tangent_widget.js            # D3 renderer for 1st-order tangent line & slope tracking
-├── tangent_widget.css           # Styles for tangent slider, stat badges, and SVG charts
-├── concavity_widget.js          # D3 renderer for concavity shading & inflection tangents
-├── concavity_widget.css         # Styles for concavity indicators and zero-crossing plot
-├── analyzer_widget.js           # D3 renderer for 4-panel synchronized multi-order analyzer
-├── analyzer_widget.css          # Styles for formula input, preset pills, and stack layout
-├── galaxy_rotation_widget.js    # D3 renderer for galaxy rotation curves & halo mass sliders
-├── galaxy_rotation_widget.css   # Styles for galaxy rotation indicators and SVG plot
-├── freezeout_widget.js          # D3 renderer for relic abundance freeze-out & Planck bounds
-├── freezeout_widget.css         # Styles for freeze-out logarithmic chart & status badges
-├── direct_detection_widget.js   # D3 renderer for 2D direct detection reach & neutrino fog
-├── direct_detection_widget.css  # Styles for direct detection parameter plane
-├── coannihilation_widget.js     # D3 renderer for SUSY co-annihilation Boltzmann solver
-├── coannihilation_widget.css    # Styles for co-annihilation curves & relic readout
-├── portal_exclusion_widget.js   # D3 renderer for vector mediator exclusion & neutrino floor
-├── portal_exclusion_widget.css  # Styles for dual-panel portal parameter crosshairs
-├── displaced_vertex_widget.js   # D3 renderer for LHC radial detector & decay length
-└── displaced_vertex_widget.css  # Styles for concentric detector layout & acceptance badges
-```
-
-### Using Widgets in a Notebook
-```python
-from IPython.display import display
-from widgets import (
-    TangentExplorerWidget,
-    ConcavityExplorerWidget,
-    MultiOrderAnalyzerWidget,
-    GalaxyRotationWidget,
-    FreezeOutWidget,
-    DirectDetectionWidget,
-    CoAnnihilationWidget,
-    PortalExclusionWidget,
-    DisplacedVertexWidget,
-)
-```
-
----
-
-## 🤖 Instructions for AI Agents
-
-For autonomous agents upgrading notebooks or authoring new interactive simulations, consult **[`AGENTS.md`](file:///Users/leonid/src/mcp-notebook/AGENTS.md)**. It contains:
-- Complete widget authoring contracts (Python + JavaScript + CSS)
-- Troubleshooting rules for JupyterLab RTC environments
-- Verification commands and testing protocols
+This project is open-source under the MIT License.
+Part of the **[Project Cinderblock](https://github.com/project-cinderblock)** initiative.
